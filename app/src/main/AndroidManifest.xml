@@ -22,7 +22,7 @@
     </queries>
     <!-- The libxposed service library adds its own provider -->
     <application
-        android:name="top.lucas.hyperbackport.App"
+        android:name="top.lucas04.hyperbackport.App"
         android:label="@string/app_name"
         android:icon="@mipmap/ic_launcher"
         android:description="@string/module_description"
@@ -33,7 +33,7 @@
         android:networkSecurityConfig="@xml/network_security_config"
         android:theme="@style/Theme.HyperBackport">
         <activity
-            android:name="top.lucas.hyperbackport.MainActivity"
+            android:name="top.lucas04.hyperbackport.MainActivity"
             android:theme="@style/Theme.HyperBackport.Launch"
             android:exported="true">
             <intent-filter>
@@ -46,27 +46,27 @@
             </intent-filter>
         </activity>
         <activity
-            android:name="top.lucas.hyperbackport.GlassActivity"
+            android:name="top.lucas04.hyperbackport.GlassActivity"
             android:windowSoftInputMode="adjustResize"
             android:exported="false"/>
         <activity
-            android:name="top.lucas.hyperbackport.PresetsActivity"
+            android:name="top.lucas04.hyperbackport.PresetsActivity"
             android:windowSoftInputMode="adjustResize"
             android:exported="false"/>
         <activity
-            android:name="top.lucas.hyperbackport.OnboardingActivity"
+            android:name="top.lucas04.hyperbackport.OnboardingActivity"
             android:exported="false"/>
         <activity
-            android:name="top.lucas.hyperbackport.LegalActivity"
+            android:name="top.lucas04.hyperbackport.LegalActivity"
             android:exported="false"/>
         <activity
-            android:name="top.lucas.hyperbackport.SystemStatusActivity"
+            android:name="top.lucas04.hyperbackport.SystemStatusActivity"
             android:exported="false"/>
         <activity
-            android:name="top.lucas.hyperbackport.TroubleshootActivity"
+            android:name="top.lucas04.hyperbackport.TroubleshootActivity"
             android:exported="false"/>
         <service
-            android:name="top.lucas.hyperbackport.UpdateDownloadService"
+            android:name="top.lucas04.hyperbackport.UpdateDownloadService"
             android:exported="false"
             android:foregroundServiceType="dataSync"/>
         <provider
@@ -79,7 +79,7 @@
                 android:resource="@xml/update_file_paths"/>
         </provider>
         <provider
-            android:name="top.lucas.hyperbackport.PresetFileProvider"
+            android:name="top.lucas04.hyperbackport.PresetFileProvider"
             android:authorities="${applicationId}.presets"
             android:exported="false"
             android:grantUriPermissions="true">

@@ -204,7 +204,7 @@
     <string name="ts_export_logs">导出日志</string>
     <string name="ts_step_module">模块</string>
     <string name="ts_step_app_scope">应用作用域</string>
-    <string name="ts_fix_module">请在 LSPosed 中启用 HyperBackport 并勾选作用域，然后重启作用域应用</string>
+    <string name="ts_fix_module">请在 LSPosed 中启用 Hyper Backport 并勾选作用域，然后重启作用域应用</string>
     <string name="ts_fix_hooks">部分应用尚未加载此版本的 Hook，请在首页点按“重启作用域应用”。如仍无效，请导出日志并随反馈附上。</string>
     <string name="ts_fix_app_scope">已开启的功能需要尚未勾选的应用，首页的状态卡片会列出它们。请在 LSPosed 的模块作用域中勾选并重启这些应用，或关闭对应功能。</string>
     <string name="ts_hooks_need_root">读取 Hook 日志需要 Root。请授予权限后下拉重试。</string>
@@ -226,12 +226,12 @@
     <string name="export_saved_no_root">已保存到 %1$s，但未取得 Root 权限或读取超时，不含模块日志</string>
 
     <!-- First-run pages, legal and privacy statement -->
-    <string name="onboarding_welcome_title">欢迎使用 HyperBackport</string>
+    <string name="onboarding_welcome_title">欢迎使用 Hyper Backport</string>
     <string name="onboarding_setup_title">启用步骤</string>
     <string name="onboarding_next">继续</string>
     <string name="onboarding_agree">同意并继续</string>
     <string name="onboarding_decline">不同意并退出</string>
-    <string name="onboarding_open">进入 HyperBackport</string>
+    <string name="onboarding_open">进入 Hyper Backport</string>
     <string name="onboarding_previous">上一步</string>
     <string name="onboarding_legal_subtitle">请完整阅读，继续时需要输入文末的验证码</string>
     <string name="onboarding_scroll_hint">请滑动到底部后继续</string>
@@ -249,12 +249,12 @@
     <string name="onboarding_need_title">使用条件</string>
     <string name="onboarding_setup_subtitle">完成以下三步，即可使用本模块</string>
     <string name="onboarding_done_text">在首页开启需要的功能，然后重启相关应用即可生效</string>
-    <string name="onboarding_about_text">HyperBackport 让较早的 HyperOS 4 也能使用部分 HyperOS 4.100 功能：多应用音量调整、堆叠信号、屏幕录制上岛，以及工具箱侧边栏柔光玻璃</string>
+    <string name="onboarding_about_text">Hyper Backport 让较早的 HyperOS 4 也能使用部分 HyperOS 4.100 功能：多应用音量调整、堆叠信号、屏幕录制上岛，以及工具箱侧边栏柔光玻璃</string>
     <string name="onboarding_need_text">• 运行 HyperOS 4（Android 17）的小米、REDMI 或 POCO 设备\n• Root 和 LSPosed，或支持 Xposed API 102 及以上版本的兼容框架</string>
     <string name="onboarding_original_title">从原版 HyperBackport 迁移</string>
     <string name="onboarding_original_text">此版本更换了包名，会与 btm_m 的原版同时存在，且不会继承原版的设置。请先在原版中导出柔光玻璃预设，再停用或卸载原版。如果在 HyperChanger 中开启了相同功能，也请关闭。</string>
     <string name="onboarding_scope_title">1. 启用模块</string>
-    <string name="onboarding_scope_text">在 LSPosed 中启用 HyperBackport，并勾选推荐的作用域。不需要某项功能时，可以不勾选对应的应用。无需勾选系统框架。</string>
+    <string name="onboarding_scope_text">在 LSPosed 中启用 Hyper Backport，并勾选推荐的作用域。不需要某项功能时，可以不勾选对应的应用。无需勾选系统框架。</string>
     <string name="onboarding_restart_title">2. 重启作用域应用</string>
     <string name="onboarding_restart_text">在首页开启功能，再点按“重启作用域应用”。此操作需要 Root 权限，也可以直接重启手机。如果无法正常工作，请连续点按首页的状态卡片 7 次，打开故障排查页面。</string>
     <string name="onboarding_versions_title">3. 确认应用版本</string>
@@ -269,7 +269,7 @@
     <string name="legal_independent_title">独立项目</string>
     <string name="legal_risk_title">使用风险</string>
     <string name="legal_license_title">许可证与担保</string>
-    <string name="legal_independent_text">HyperBackport 是第三方模块，并非由小米或 HyperOS 开发、认可或提供支持。此版本与 btm_m 的原版分开维护，请不要向原版反馈此版本的问题。所有商标归各自权利人所有。</string>
+    <string name="legal_independent_text">Hyper Backport 是第三方模块，并非由小米或 HyperOS 开发、认可或提供支持。此版本与 btm_m 的原版分开维护，请不要向原版反馈此版本的问题。所有商标归各自权利人所有。</string>
     <string name="legal_risk_text">本模块需要已 Root 的手机，并会改变系统界面、设置、屏幕录制、安全服务和音质音效的行为。系统或这些应用更新后，可能出现功能失效、应用崩溃，甚至系统界面无法正常启动。\n\n继续之前，请备份数据，并确保系统界面无法启动时你能够停用模块。使用风险由你自行承担。</string>
     <string name="legal_services_title">HyperLight 与分享的预设</string>
     <string name="legal_services_text">如果选择 HyperLight 作为柔光玻璃的参数来源，模块会从手机上的该应用读取参数。HyperLight 是独立的应用，适用其自身的条款。你分享的预设仅包含名称和玻璃参数。</string>
@@ -278,9 +278,9 @@
     <string name="privacy_network_title">网络连接</string>
     <string name="privacy_permissions_title">权限用途</string>
     <string name="privacy_contact_title">删除数据与联系方式</string>
-    <string name="privacy_device_text">HyperBackport 没有账号、广告、统计或跟踪功能，开发者不会通过它收到任何数据。\n\n应用会读取作用域应用的版本，以及 HyperLight 是否已安装。它只保存你的设置和预设，其中功能开关和玻璃参数也会由 Xposed 框架保存。只有在你主动操作时才会导出日志，并保存到“下载”文件夹。日志包含手机型号、系统版本、应用版本、模块作用域和设置，分享前请先检查。</string>
+    <string name="privacy_device_text">Hyper Backport 没有账号、广告、统计或跟踪功能，开发者不会通过它收到任何数据。\n\n应用会读取作用域应用的版本，以及 HyperLight 是否已安装。它只保存你的设置和预设，其中功能开关和玻璃参数也会由 Xposed 框架保存。只有在你主动操作时才会导出日志，并保存到“下载”文件夹。日志包含手机型号、系统版本、应用版本、模块作用域和设置；授予 Root 权限时，还包含各卡的信号、网络类型和上网卡状态。分享前请先检查。</string>
     <string name="privacy_network_text">应用会连接 GitHub 检查更新，你可以在设置中关闭启动时检查。Nightly 更新通过 nightly.link 下载。这些服务会获知你的 IP 地址，并适用各自的隐私政策。在你同意本声明之前，应用不会连接网络。</string>
-    <string name="privacy_permissions_text">• Root（可选）：读取 Hook 日志用于故障排查和导出，以及重启作用域应用\n• 网络：检查和下载更新\n• 通知和前台服务：显示下载进度\n• 安装应用：为已下载的更新打开安装程序</string>
+    <string name="privacy_permissions_text">• Root（可选）：读取 Hook 日志用于故障排查和导出，导出时读取 SIM 卡信号状态，以及重启作用域应用\n• 网络：检查和下载更新\n• 通知和前台服务：显示下载进度\n• 安装应用：为已下载的更新打开安装程序</string>
     <string name="privacy_contact_text">如需移除 Hook，请在 LSPosed 中停用模块或卸载应用，然后重启手机。卸载应用会删除应用自身的数据。已导出的文件需要你自行删除。\n\n问题反馈：https://github.com/Lucas04-nhr/HyperBackport/issues</string>
 
     <!-- Other -->

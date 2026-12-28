@@ -361,10 +361,10 @@ jobs:
         run: |
           repo="${GITHUB_REPOSITORY#*/}"
           if [ "$JOB_STATUS" = "success" ]; then
-            export TITLE="HyperBackport nightly built"
+            export TITLE="Hyper Backport nightly built"
             export SHORT="$repo: Built $NAME"
           else
-            export TITLE="HyperBackport nightly failed"
+            export TITLE="Hyper Backport nightly failed"
             if [ "$BUILD_OUTCOME" = "failure" ]; then
               export SHORT="$repo: Could not build the APK"
             elif [ "$UPLOAD_OUTCOME" != "success" ] || [ "$MAPPING_OUTCOME" = "failure" ]; then
@@ -420,4 +420,4 @@ jobs:
         run: |
           .github/scripts/release_notes.sh "${GITHUB_REF_NAME#v}" > notes.md
           gh release create "$GITHUB_REF_NAME" release/* --verify-tag --latest \
-            --title "HyperBackport $GITHUB_REF_NAME" --notes-file notes.md
+            --title "Hyper Backport $GITHUB_REF_NAME" --notes-file notes.md

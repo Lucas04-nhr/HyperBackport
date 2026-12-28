@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- App -->
-    <string name="app_name" translatable="false">HyperBackport</string>
+    <string name="app_name" translatable="false">Hyper Backport</string>
     <string name="module_description">Newer HyperOS 4.100 features for earlier HyperOS 4 builds</string>
     <string name="changelog_file">CHANGELOG.md</string>
     <string name="tab_home">Home</string>
@@ -205,7 +205,7 @@
     <string name="ts_export_logs">Export logs</string>
     <string name="ts_step_module">Module</string>
     <string name="ts_step_app_scope">Apps in scope</string>
-    <string name="ts_fix_module">Enable HyperBackport in LSPosed and select its scope, then restart the scoped apps</string>
+    <string name="ts_fix_module">Enable Hyper Backport in LSPosed and select its scope, then restart the scoped apps</string>
     <string name="ts_fix_hooks">Some apps do not run the hooks of this version yet. Choose Restart scoped apps on the home page. If this stays, export the logs and attach them to your report.</string>
     <string name="ts_fix_app_scope">A feature that is on needs an app that is not selected. The status card on the home page names it. Select it in the module scope in LSPosed and restart it, or turn the feature off.</string>
     <string name="ts_hooks_need_root">Reading the hook log needs root. Allow root access and pull down to try again.</string>
@@ -227,12 +227,12 @@
     <string name="export_saved_no_root">Saved to %1$s without the module log, because root access was refused or timed out</string>
 
     <!-- First-run pages, legal and privacy statement -->
-    <string name="onboarding_welcome_title">Welcome to HyperBackport</string>
+    <string name="onboarding_welcome_title">Welcome to Hyper Backport</string>
     <string name="onboarding_setup_title">Set up</string>
     <string name="onboarding_next">Continue</string>
     <string name="onboarding_agree">Agree and continue</string>
     <string name="onboarding_decline">Decline and exit</string>
-    <string name="onboarding_open">Open HyperBackport</string>
+    <string name="onboarding_open">Open Hyper Backport</string>
     <string name="onboarding_previous">Back</string>
     <string name="onboarding_legal_subtitle">Read it to the end. You need the code at the end to continue.</string>
     <string name="onboarding_scroll_hint">Scroll to the end to continue</string>
@@ -250,12 +250,12 @@
     <string name="onboarding_need_title">What you need</string>
     <string name="onboarding_setup_subtitle">Three steps to use the module</string>
     <string name="onboarding_done_text">Turn on the features you need on the home page, then restart the related apps</string>
-    <string name="onboarding_about_text">HyperBackport brings some HyperOS 4.100 features to earlier HyperOS 4 builds: per-app volume, stacked signal bars, screen recording on HyperIsland and soft glass on the toolbox sidebar</string>
+    <string name="onboarding_about_text">Hyper Backport brings some HyperOS 4.100 features to earlier HyperOS 4 builds: per-app volume, stacked signal bars, screen recording on HyperIsland and soft glass on the toolbox sidebar</string>
     <string name="onboarding_need_text">• A Xiaomi, REDMI or POCO device with HyperOS 4 (Android 17)\n• Root and LSPosed, or a compatible framework with Xposed API 102 or later</string>
     <string name="onboarding_original_title">Coming from the original HyperBackport?</string>
     <string name="onboarding_original_text">This version has a new package name, so it installs next to the original by btm_m and does not take over its settings. Export your glass presets there first, then disable or uninstall it. Also turn off the same features in HyperChanger.</string>
     <string name="onboarding_scope_title">1. Enable the module</string>
-    <string name="onboarding_scope_text">In LSPosed, enable HyperBackport and keep the recommended scope. You can leave out an app if you do not need its feature. The system framework is not needed.</string>
+    <string name="onboarding_scope_text">In LSPosed, enable Hyper Backport and keep the recommended scope. You can leave out an app if you do not need its feature. The system framework is not needed.</string>
     <string name="onboarding_restart_title">2. Restart the scoped apps</string>
     <string name="onboarding_restart_text">Turn on the features on the home page, then choose Restart scoped apps there. This needs root; without it, restart the phone. If something does not work, tap the status card on the home page seven times to open troubleshooting.</string>
     <string name="onboarding_versions_title">3. Check the app versions</string>
@@ -270,18 +270,18 @@
     <string name="legal_independent_title">Independent project</string>
     <string name="legal_risk_title">Risks</string>
     <string name="legal_license_title">License and warranty</string>
-    <string name="legal_independent_text">HyperBackport is a third-party module. It is not made, approved or supported by Xiaomi or HyperOS. This version is maintained separately from the original by btm_m, so please do not report its problems there. All trademarks belong to their owners.</string>
+    <string name="legal_independent_text">Hyper Backport is a third-party module. It is not made, approved or supported by Xiaomi or HyperOS. This version is maintained separately from the original by btm_m, so please do not report its problems there. All trademarks belong to their owners.</string>
     <string name="legal_risk_text">The module needs a rooted phone and changes how the system UI, Settings, Screen Recorder, Security and Sound effects behave. After an update of the system or of these apps, features can stop working, apps can crash, or the system UI may not start properly.\n\nBefore you continue, back up your data and make sure that you can disable the module if the system UI does not start. You use the module at your own risk.</string>
     <string name="legal_services_title">HyperLight and shared presets</string>
     <string name="legal_services_text">If you choose HyperLight as the source of the glass parameters, they are read from that app on your phone. HyperLight is a separate app with its own terms. Presets you share contain only the name and the glass values.</string>
-    <string name="legal_license_text">HyperBackport is based on HyperBackport and HyperChanger by btm_m. It is free software under the GNU Affero General Public License, version 3 or later; some adapted files keep their own licenses. The app comes without any warranty, to the extent permitted by law. This statement does not limit the rights these licenses give you. See About &gt; Open source licenses.</string>
+    <string name="legal_license_text">Hyper Backport is based on HyperBackport and HyperChanger by btm_m. It is free software under the GNU Affero General Public License, version 3 or later; some adapted files keep their own licenses. The app comes without any warranty, to the extent permitted by law. This statement does not limit the rights these licenses give you. See About &gt; Open source licenses.</string>
     <string name="privacy_device_title">Data on your phone</string>
     <string name="privacy_network_title">Network connections</string>
     <string name="privacy_permissions_title">Permissions</string>
     <string name="privacy_contact_title">Deletion and contact</string>
-    <string name="privacy_device_text">HyperBackport has no accounts, ads, analytics or tracking, and the developer receives no data from it.\n\nThe app reads the versions of the scoped apps and whether HyperLight is installed. It stores only your settings and presets; the feature switches and glass values are also kept by the Xposed framework. Logs are exported only when you ask, to the Download folder. They contain your phone model, system version, app versions, module scope and settings, so check them before you share them.</string>
+    <string name="privacy_device_text">Hyper Backport has no accounts, ads, analytics or tracking, and the developer receives no data from it.\n\nThe app reads the versions of the scoped apps and whether HyperLight is installed. It stores only your settings and presets; the feature switches and glass values are also kept by the Xposed framework. Logs are exported only when you ask, to the Download folder. They contain your phone model, system version, app versions, module scope and settings, and with root also the signal, network type and data use of each SIM slot, so check them before you share them.</string>
     <string name="privacy_network_text">The app connects to GitHub to look for updates. You can turn off the check at startup in Settings. Nightly updates are downloaded through nightly.link. These services see your IP address and follow their own privacy policies. The app makes no connection before you agree to this statement.</string>
-    <string name="privacy_permissions_text">• Root (optional): read the hook log for troubleshooting and export, and restart the scoped apps\n• Internet: update checks and downloads\n• Notifications and foreground service: download progress\n• Install apps: open the installer for a downloaded update</string>
+    <string name="privacy_permissions_text">• Root (optional): read the hook log for troubleshooting and export, read the SIM signal state for export, and restart the scoped apps\n• Internet: update checks and downloads\n• Notifications and foreground service: download progress\n• Install apps: open the installer for a downloaded update</string>
     <string name="privacy_contact_text">To remove the hooks, disable the module in LSPosed or uninstall the app, then restart the phone. Uninstalling the app deletes its own data. Files you exported stay until you delete them.\n\nQuestions: https://github.com/Lucas04-nhr/HyperBackport/issues</string>
 
     <!-- Other -->

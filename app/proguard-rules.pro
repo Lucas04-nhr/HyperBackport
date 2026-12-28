@@ -8,8 +8,8 @@
 
 # Xposed entry points, loaded by name from META-INF/xposed/java_init.list. Their callbacks override
 # io.github.libxposed.api.XposedModule, which is only on the compile classpath (compileOnly).
--keep class top.lucas.hyperbackport.HyperSystemUiModule { *; }
--keep class top.lucas.hyperbackport.ScreenRecorderModule { *; }
+-keep class top.lucas04.hyperbackport.HyperSystemUiModule { *; }
+-keep class top.lucas04.hyperbackport.ScreenRecorderModule { *; }
 # Hook callbacks (lambdas passed to intercept) implement libxposed interfaces; their method names
 # must match the API that the framework provides at runtime.
 -keepclassmembers class * implements io.github.libxposed.api.** { <methods>; }

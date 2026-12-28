@@ -13,7 +13,7 @@ plugins {
 }
 
 // The published package name. Installed copies could no longer be updated if it changed.
-val appId = "top.lucas.hyperbackport"
+val appId = "top.lucas04.hyperbackport"
 
 // Signing comes from the SIGNING_* environment variables (CI) or from signing.* in local.properties.
 // Without either, the build falls back to the debug key.
@@ -69,12 +69,13 @@ android {
         minSdk = 35
         targetSdk = 37
         versionCode = providers.environmentVariable("BUILD_VERSION_CODE").orNull?.toInt() ?: 1000
-        // The next stable version, without a suffix. Raise it right after a release: every build that is
+        // The next stable version, without a suffix. Raise it right after a release: every CI build that is
         // not stable is a nightly of this version (1.0.0-stable < 1.0.1-nightly < 1.0.1-stable).
-        // Always three numbers. CI sets RELEASE_BUILD for version tags.
+        // Always three numbers. CI sets RELEASE_BUILD for version tags. Local builds end in "-debug".
         versionName = "1.0.0"
+        val ci = providers.environmentVariable("GITHUB_ACTIONS").orNull == "true"
         val stable = providers.environmentVariable("RELEASE_BUILD").orNull == "true"
-        versionNameSuffix = if (stable) "-stable" else "-nightly"
+        versionNameSuffix = if (!ci) "-debug" else if (stable) "-stable" else "-nightly"
     }
     signingConfigs {
         if (signingStoreFile != null) {

@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="artwork/icon.svg" alt="HyperBackport 图标" width="128">
+  <img src="artwork/icon.svg" alt="Hyper Backport 图标" width="128">
 </p>
 
-<h1 align="center"><strong>HyperBackport</strong></h1>
+<h1 align="center"><strong>Hyper Backport</strong></h1>
 
 <p align="center">在较早的 HyperOS 4 上使用部分 HyperOS 4.100 功能。</p>
 
@@ -93,7 +93,7 @@
 ./gradlew :app:testDebugUnitTest :app:assembleRelease   # 输出 app/build/outputs/apk/release/app-release.apk
 ```
 
-签名信息从环境变量 `SIGNING_STORE_FILE`、`SIGNING_STORE_PASSWORD`、`SIGNING_KEY_ALIAS`、`SIGNING_KEY_PASSWORD` 或 `local.properties` 中的 `signing.*` 读取，缺少时使用调试密钥。
+签名信息从环境变量 `SIGNING_STORE_FILE`、`SIGNING_STORE_PASSWORD`、`SIGNING_KEY_ALIAS`、`SIGNING_KEY_PASSWORD` 或 `local.properties` 中的 `signing.*` 读取，缺少时使用调试密钥。本地构建的版本名以 `-debug` 结尾，`-nightly` 和 `-stable` 只用于 CI 构建。
 
 `app/` 包含应用界面和 Hook，`ui/` 是与 Hyper eSIM、Hyper Passkey 共用的 Miuix 界面代码。
 
@@ -101,7 +101,7 @@
 
 ## 免责声明
 
-HyperBackport 是第三方模块，与小米无关。系统或应用更新可能导致界面异常、应用崩溃或功能失效。使用前请备份数据，并确认可以在系统界面无法启动时停用模块。
+Hyper Backport 是第三方模块，与小米无关。系统或应用更新可能导致界面异常、应用崩溃或功能失效。使用前请备份数据，并确认可以在系统界面无法启动时停用模块。
 
 ## 许可
 

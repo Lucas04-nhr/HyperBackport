@@ -6,7 +6,7 @@ The release workflow publishes the section of the tagged version as the release 
 
 The first version of this fork, based on HyperBackport 4.0.100.1 by btm_m. The version number starts again at 1.0.0.
 
-- The package name is now `top.lucas.hyperbackport`. The app installs next to the original and does not take over its settings. Export your glass presets in the original first, then disable or uninstall it.
+- The package name is now `top.lucas04.hyperbackport`. The app installs next to the original and does not take over its settings. Export your glass presets in the original first, then disable or uninstall it.
 - The app has a new interface built with Miuix, with a floating bottom bar, dynamic colors and dark mode, and a new icon that follows the dynamic colors and themed icons.
 - An app only needs a minimum version. Screen recording on HyperIsland works from Screen Recorder 4.16.3.9.1 and the soft glass from Security 14.2.1-261211.0.1. Newer versions no longer show the incompatibility message.
 - The home page shows whether the module is active, which apps are missing from its scope and which ones have to be restarted.

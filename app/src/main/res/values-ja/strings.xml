@@ -204,7 +204,7 @@
     <string name="ts_export_logs">ログを書き出す</string>
     <string name="ts_step_module">モジュール</string>
     <string name="ts_step_app_scope">対象アプリのスコープ</string>
-    <string name="ts_fix_module">LSPosed で HyperBackport を有効にしてスコープを選択し、対象アプリを再起動してください</string>
+    <string name="ts_fix_module">LSPosed で Hyper Backport を有効にしてスコープを選択し、対象アプリを再起動してください</string>
     <string name="ts_fix_hooks">このバージョンのフックが未適用のアプリがあります。ホームの「対象アプリを再起動」を実行してください。解決しない場合は、ログを書き出して報告に添付してください。</string>
     <string name="ts_fix_app_scope">オンになっている機能に必要なアプリが選択されていません。ホームのステータスカードに表示されるアプリを LSPosed のスコープで選択して再起動するか、その機能をオフにしてください。</string>
     <string name="ts_hooks_need_root">フックのログの読み取りには Root が必要です。権限を許可し、下に引いて再試行してください。</string>
@@ -226,12 +226,12 @@
     <string name="export_saved_no_root">%1$s に保存しました。Root 権限が拒否されたか時間切れのため、モジュールログは含まれていません</string>
 
     <!-- First-run pages, legal and privacy statement -->
-    <string name="onboarding_welcome_title">HyperBackport へようこそ</string>
+    <string name="onboarding_welcome_title">Hyper Backport へようこそ</string>
     <string name="onboarding_setup_title">セットアップ</string>
     <string name="onboarding_next">次へ</string>
     <string name="onboarding_agree">同意して続ける</string>
     <string name="onboarding_decline">同意せずに終了</string>
-    <string name="onboarding_open">HyperBackport を開く</string>
+    <string name="onboarding_open">Hyper Backport を開く</string>
     <string name="onboarding_previous">戻る</string>
     <string name="onboarding_legal_subtitle">最後までお読みください。続けるには文末の確認コードが必要です</string>
     <string name="onboarding_scroll_hint">最後までスクロールしてください</string>
@@ -249,12 +249,12 @@
     <string name="onboarding_need_title">必要なもの</string>
     <string name="onboarding_setup_subtitle">3 つの手順でモジュールを使えるようになります</string>
     <string name="onboarding_done_text">ホームで必要な機能をオンにし、対象アプリを再起動すると反映されます</string>
-    <string name="onboarding_about_text">HyperBackport は、HyperOS 4.100 の一部の機能を以前の HyperOS 4 で使えるようにします。アプリごとの音量調整、電波アイコンの積み重ね表示、画面録画の HyperIsland 表示、ツールボックスのソフトガラスに対応しています。</string>
+    <string name="onboarding_about_text">Hyper Backport は、HyperOS 4.100 の一部の機能を以前の HyperOS 4 で使えるようにします。アプリごとの音量調整、電波アイコンの積み重ね表示、画面録画の HyperIsland 表示、ツールボックスのソフトガラスに対応しています。</string>
     <string name="onboarding_need_text">• HyperOS 4（Android 17）を搭載した Xiaomi、REDMI、POCO の端末\n• root と LSPosed、または Xposed API 102 以降に対応した互換フレームワーク</string>
     <string name="onboarding_original_title">元の HyperBackport から移行する場合</string>
     <string name="onboarding_original_text">このバージョンはパッケージ名が異なるため、btm_m による元のアプリとは別にインストールされ、設定は引き継がれません。先に元のアプリでガラスのプリセットを書き出し、その後で無効にするかアンインストールしてください。HyperChanger の同じ機能もオフにしてください。</string>
     <string name="onboarding_scope_title">1. モジュールを有効にする</string>
-    <string name="onboarding_scope_text">LSPosed で HyperBackport を有効にし、推奨スコープを選択します。使わない機能のアプリは選択しなくてもかまいません。システムフレームワークは不要です。</string>
+    <string name="onboarding_scope_text">LSPosed で Hyper Backport を有効にし、推奨スコープを選択します。使わない機能のアプリは選択しなくてもかまいません。システムフレームワークは不要です。</string>
     <string name="onboarding_restart_title">2. 対象アプリを再起動</string>
     <string name="onboarding_restart_text">ホームで機能をオンにし、「対象アプリを再起動」をタップします。この操作には root が必要です。スマートフォンを再起動してもかまいません。動作しない場合は、ホームのステータスカードを 7 回続けてタップし、トラブルシューティングを開いてください。</string>
     <string name="onboarding_versions_title">3. アプリのバージョンを確認</string>
@@ -269,7 +269,7 @@
     <string name="legal_independent_title">独立したプロジェクト</string>
     <string name="legal_risk_title">リスク</string>
     <string name="legal_license_title">ライセンスと保証</string>
-    <string name="legal_independent_text">HyperBackport はサードパーティ製のモジュールです。Xiaomi や HyperOS が開発、承認、サポートするものではありません。このバージョンは btm_m による元のアプリとは別に保守されているため、問題を元のプロジェクトに報告しないでください。商標はそれぞれの権利者に帰属します。</string>
+    <string name="legal_independent_text">Hyper Backport はサードパーティ製のモジュールです。Xiaomi や HyperOS が開発、承認、サポートするものではありません。このバージョンは btm_m による元のアプリとは別に保守されているため、問題を元のプロジェクトに報告しないでください。商標はそれぞれの権利者に帰属します。</string>
     <string name="legal_risk_text">本モジュールは root 化されたスマートフォンを必要とし、システム UI、設定、画面録画、セキュリティ、サウンド効果の動作を変更します。システムやこれらのアプリの更新後に、機能が動作しなくなる、アプリが強制終了する、システム UI が正常に起動しなくなるなどの可能性があります。\n\n続ける前にデータをバックアップし、システム UI が起動しない場合にモジュールを無効にできることを確認してください。ご利用は自己責任でお願いします。</string>
     <string name="legal_services_title">HyperLight と共有プリセット</string>
     <string name="legal_services_text">ソフトガラスの取得元に HyperLight を選択すると、端末内の同アプリからパラメータを読み取ります。HyperLight は独立したアプリであり、独自の規約が適用されます。共有するプリセットに含まれるのは、名前とガラスの値だけです。</string>
@@ -278,9 +278,9 @@
     <string name="privacy_network_title">ネットワーク接続</string>
     <string name="privacy_permissions_title">権限</string>
     <string name="privacy_contact_title">データの削除とお問い合わせ</string>
-    <string name="privacy_device_text">HyperBackport にはアカウント、広告、解析、トラッキングの機能がなく、開発者にデータは送信されません。\n\nアプリは、対象アプリのバージョンと、HyperLight がインストールされているかどうかを読み取ります。保存するのは設定とプリセットだけで、機能のスイッチとガラスの値は Xposed フレームワークにも保存されます。ログは操作したときだけダウンロードフォルダーに書き出されます。機種名、システムとアプリのバージョン、モジュールのスコープと設定が含まれるため、共有する前に内容を確認してください。</string>
+    <string name="privacy_device_text">Hyper Backport にはアカウント、広告、解析、トラッキングの機能がなく、開発者にデータは送信されません。\n\nアプリは、対象アプリのバージョンと、HyperLight がインストールされているかどうかを読み取ります。保存するのは設定とプリセットだけで、機能のスイッチとガラスの値は Xposed フレームワークにも保存されます。ログは操作したときだけダウンロードフォルダーに書き出されます。機種名、システムとアプリのバージョン、モジュールのスコープと設定に加え、root を許可した場合は各 SIM の電波状態、ネットワークの種類、データ通信の状態も含まれるため、共有する前に内容を確認してください。</string>
     <string name="privacy_network_text">アプリは更新の確認のために GitHub に接続します。起動時の確認は設定でオフにできます。Nightly の更新は nightly.link からダウンロードします。これらのサービスには IP アドレスが伝わり、それぞれのプライバシーポリシーが適用されます。この文書に同意するまで、アプリはネットワークに接続しません。</string>
-    <string name="privacy_permissions_text">• root（任意）：トラブルシューティングと書き出しのためのフックのログの読み取り、対象アプリの再起動\n• インターネット：更新の確認とダウンロード\n• 通知とフォアグラウンドサービス：ダウンロードの進行状況\n• アプリのインストール：ダウンロードした更新のインストーラーの起動</string>
+    <string name="privacy_permissions_text">• root（任意）：トラブルシューティングと書き出しのためのフックのログの読み取り、書き出し時の SIM の電波状態の読み取り、対象アプリの再起動\n• インターネット：更新の確認とダウンロード\n• 通知とフォアグラウンドサービス：ダウンロードの進行状況\n• アプリのインストール：ダウンロードした更新のインストーラーの起動</string>
     <string name="privacy_contact_text">フックを取り除くには、LSPosed でモジュールを無効にするかアプリをアンインストールし、スマートフォンを再起動してください。アプリをアンインストールすると、アプリ自体のデータが削除されます。書き出したファイルはご自身で削除してください。\n\nお問い合わせ：https://github.com/Lucas04-nhr/HyperBackport/issues</string>
 
     <!-- Other -->
