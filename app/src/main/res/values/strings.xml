@@ -62,6 +62,8 @@
     <string name="sw_stacked_signal_summary">Uses the system style. Choose the dual-SIM layout in the status bar icon options in Settings.</string>
     <string name="sw_hide_activity">Hide mobile data arrows</string>
     <string name="sw_hide_activity_summary">Do not show the up and down arrows next to the signal bars</string>
+    <string name="sw_hide_vowifi">Hide VoWiFi icon</string>
+    <string name="sw_hide_vowifi_summary">Do not show the VoWiFi icon next to the signal bars. Wi-Fi calling keeps working.</string>
     <string name="sw_recorder">Screen recording on HyperIsland</string>
     <string name="sw_recorder_summary">Shows the recording status on the island, which can be left out of the recording</string>
     <string name="sw_sidebar_glass">Soft glass on the toolbox sidebar</string>

@@ -61,6 +61,8 @@
     <string name="sw_stacked_signal_summary">使用系统原生样式，可在系统设置的“图标显示自定义”中选择双卡信号的排列方式</string>
     <string name="sw_hide_activity">隐藏移动数据箭头</string>
     <string name="sw_hide_activity_summary">不显示信号图标旁的上下行箭头</string>
+    <string name="sw_hide_vowifi">隐藏 VoWiFi 图标</string>
+    <string name="sw_hide_vowifi_summary">不显示信号图标旁的 VoWiFi 标识，不影响 WLAN 通话</string>
     <string name="sw_recorder">屏幕录制上岛</string>
     <string name="sw_recorder_summary">在超级岛中显示录屏状态，并可在录制画面中隐藏超级岛</string>
     <string name="sw_sidebar_glass">工具箱侧边栏柔光玻璃</string>

@@ -28,6 +28,7 @@ internal class App : Application(), XposedServiceHelper.OnServiceListener {
     /** All writes to the remote preferences, in order. */
     private val publisher = Executors.newSingleThreadExecutor()
     private val hyperLight by lazy { HyperLightClient(this) }
+    private val hookVersions by lazy { HookVersions(getSharedPreferences("hook_versions", MODE_PRIVATE)) }
 
     @Volatile
     private var service: XposedService? = null
@@ -46,8 +47,12 @@ internal class App : Application(), XposedServiceHelper.OnServiceListener {
     override fun onCreate() {
         super.onCreate()
         settings = readSettings(local)
+        hookVersions.record(BuildConfig.VERSION_CODE.toLong(), BuildConfig.HOOK_FINGERPRINT)
         XposedServiceHelper.registerListener(this)
     }
+
+    /** Whether the hooks of an earlier version are the same as those of this one. */
+    fun hasSameHooks(versionCode: Long) = hookVersions.hasSameHooks(versionCode, BuildConfig.HOOK_FINGERPRINT)
 
     /** Null while the framework is not connected. */
     fun service(): XposedService? = service

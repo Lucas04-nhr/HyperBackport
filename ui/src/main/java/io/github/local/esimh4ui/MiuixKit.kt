@@ -100,11 +100,12 @@ fun MiuixPage(
     isRefreshing: Boolean = false,
     onRefresh: (() -> Unit)? = null,
     actions: @Composable RowScope.() -> Unit = {},
+    // What the glass top bar samples: this page's list (and its background, when drawn here).
+    // Pass one to use it for glass dropdowns in the content too.
+    backdrop: LayerBackdrop = rememberLayerBackdrop(),
     content: LazyListScope.() -> Unit,
 ) {
     val colors = MiuixTheme.colorScheme
-    // What the glass top bar samples: this page's list (and its background, when drawn here).
-    val backdrop = rememberLayerBackdrop()
     val scrollBehavior = MiuixScrollBehavior()
     val listState = rememberLazyListState()
     val back = stringResource(R.string.ui_back)

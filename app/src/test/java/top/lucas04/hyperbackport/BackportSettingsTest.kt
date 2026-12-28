@@ -12,6 +12,7 @@ import org.junit.Test
 class BackportSettingsTest {
     private val everything = BackportSettings(
         volume = true, hideEntry = false, stacked = true, recorder = true, hideMobileActivity = true,
+        hideVowifi = true,
         glass = SoftGlassSettings(
             enabled = true, refractionBlur = 137,
             adjustments = softGlassParameters.withIndex().associate { (index, parameter) -> parameter.key to 10 + index },
@@ -31,7 +32,7 @@ class BackportSettingsTest {
             settings.writeTo(prefs)
             assertEquals(settings, readSettings(prefs))
             // The hooks read the same keys
-            assertEquals(23, prefs.values.size)
+            assertEquals(24, prefs.values.size)
         }
     }
 

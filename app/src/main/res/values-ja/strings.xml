@@ -61,6 +61,8 @@
     <string name="sw_stacked_signal_summary">システムのスタイルを使用します。デュアル SIM の表示は、設定の「アイコン表示のカスタマイズ」で選択できます。</string>
     <string name="sw_hide_activity">モバイルデータの矢印を隠す</string>
     <string name="sw_hide_activity_summary">電波アイコン横の送受信の矢印を表示しません</string>
+    <string name="sw_hide_vowifi">VoWiFi アイコンを隠す</string>
+    <string name="sw_hide_vowifi_summary">電波アイコン横の VoWiFi アイコンを表示しません。Wi-Fi 通話には影響しません</string>
     <string name="sw_recorder">画面録画の HyperIsland 表示</string>
     <string name="sw_recorder_summary">アイランドに録画の状態を表示します。録画映像からアイランドを隠すこともできます。</string>
     <string name="sw_sidebar_glass">ツールボックスのソフトガラス</string>

@@ -24,6 +24,8 @@ import io.github.local.esimh4ui.ThemeConfig
 import io.github.local.esimh4ui.ThemedActivity
 import top.yukonga.miuix.kmp.basic.ButtonDefaults
 import top.yukonga.miuix.kmp.basic.TextButton
+import top.yukonga.miuix.kmp.blur.LayerBackdrop
+import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop
 import top.yukonga.miuix.kmp.theme.ColorSchemeMode
 import top.yukonga.miuix.kmp.theme.ThemeController
 import top.yukonga.miuix.kmp.window.WindowDialog
@@ -37,10 +39,16 @@ internal fun ThemedActivity.setThemedContent(content: @Composable () -> Unit) = 
 
 /** A page that fills an activity of its own. */
 @Composable
-internal fun ActivityPage(activity: ThemedActivity, title: String, content: LazyListScope.() -> Unit) = MiuixPage(
+internal fun ActivityPage(
+    activity: ThemedActivity,
+    title: String,
+    backdrop: LayerBackdrop = rememberLayerBackdrop(),
+    content: LazyListScope.() -> Unit,
+) = MiuixPage(
     title = title,
     onBack = { activity.finish() },
     bottomPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding(),
+    backdrop = backdrop,
     content = content,
 )
 

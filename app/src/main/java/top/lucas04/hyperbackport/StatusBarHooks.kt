@@ -26,12 +26,13 @@ import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.TextView
 import io.github.libxposed.api.XposedModule
+import java.lang.reflect.Method
 import java.util.WeakHashMap
 import kotlin.math.roundToInt
 
 /**
  * The signal icons in the status bar: draws the signal of two SIM cards as one stacked icon, and hides
- * the arrows for mobile data activity.
+ * the arrows for mobile data activity and the VoWiFi icons.
  *
  * The stacked icon goes into the icon of the card used for data, so that the network type and the arrows
  * next to it belong to that card. The icon of the other card is hidden.
@@ -79,9 +80,16 @@ internal class StatusBarHooks(private val module: XposedModule) {
     private var hideArrows = false
     private var changingArrow = false
 
+    // Only used on the main thread. The value is whether the system UI wants to show the icon.
+    private val vowifiIcons = WeakHashMap<View, Boolean>()
+    private var vowifiId = 0
+    private var hideVowifi = false
+    private var setChildVisible: Method? = null
+
     // The preferences hold their listeners weakly
     private val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         if (key == null || key == KEY_HIDE_MOBILE_ACTIVITY) main.post(::updateArrows)
+        if (key == null || key == KEY_HIDE_VOWIFI) main.post(::updateVowifi)
         if (key == null || key == KEY_STACKED_MOBILE_SIGNAL_ENABLED) refreshAll()
     }
 
@@ -89,8 +97,10 @@ internal class StatusBarHooks(private val module: XposedModule) {
         if (this::preferences.isInitialized) return
         this.preferences = preferences
         hideArrows = preferences.getBoolean(KEY_HIDE_MOBILE_ACTIVITY, false)
+        hideVowifi = preferences.getBoolean(KEY_HIDE_VOWIFI, false)
         preferences.registerOnSharedPreferenceChangeListener(listener)
         module.installHooks("signal visibility") { hookVisibility() }
+        module.installHooks("VoWiFi icons") { hookVowifi(loader) }
         module.installHooks("signal subscriptions") { hookSubscriptions(loader) }
         module.installHooks("signal icons") { hookIcons(loader) }
         module.installHooks("signal images") { hookImages() }
@@ -132,6 +142,41 @@ internal class StatusBarHooks(private val module: XposedModule) {
             arrow.visibility = visibility
         } finally {
             changingArrow = false
+        }
+    }
+
+    /**
+     * The system UI shows and hides the icons next to the signal with this method. It does nothing for an
+     * icon that is already gone, so hooking setVisibility would miss some of the changes.
+     */
+    private fun hookVowifi(loader: ClassLoader) {
+        val container = loader.loadClass("com.android.systemui.statusbar.views.MobileSignalAnimatorContainer")
+        val method = requireMethod(container, "setChildVisible", 2)
+        module.intercept(method, "signal-vowifi") { chain ->
+            val view = chain.getArg(0) as? View
+            if (view == null || !isVowifi(view)) return@intercept chain.proceed()
+            val requested = chain.getArg(1) as Boolean
+            vowifiIcons[view] = requested
+            chain.proceed(arrayOf(view, requested && !hideVowifi))
+        }
+        setChildVisible = method
+    }
+
+    private fun isVowifi(view: View): Boolean {
+        if (vowifiId == 0) {
+            vowifiId = view.resources.getIdentifier("mobile_vowifi", "id", ScopeApplication.SYSTEM_UI.packageName)
+        }
+        return vowifiId != 0 && view.id == vowifiId
+    }
+
+    private fun updateVowifi() {
+        hideVowifi = preferences.getBoolean(KEY_HIDE_VOWIFI, false)
+        val method = setChildVisible ?: return
+        // This goes through the hook, which applies the setting
+        vowifiIcons.toMap().forEach { (view, requested) ->
+            val container = view.parent?.takeIf(method.declaringClass::isInstance) ?: return@forEach
+            runCatching { method.invoke(container, view, requested) }
+                .onFailure { module.warn("could not update a VoWiFi icon", it) }
         }
     }
 

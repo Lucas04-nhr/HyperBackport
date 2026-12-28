@@ -222,6 +222,7 @@ private fun HomePage(activity: MainActivity, bottom: Dp) {
             MiuixCard {
                 FeatureSwitch(app, Feature.STACKED_SIGNAL, R.string.sw_stacked_signal, R.string.sw_stacked_signal_summary, R.drawable.ic_signal_24)
                 FeatureSwitch(app, Feature.HIDE_MOBILE_ACTIVITY, R.string.sw_hide_activity, R.string.sw_hide_activity_summary, R.drawable.ic_swap_vert_24)
+                FeatureSwitch(app, Feature.HIDE_VOWIFI, R.string.sw_hide_vowifi, R.string.sw_hide_vowifi_summary, R.drawable.ic_visibility_off_24)
                 FeatureSwitch(app, Feature.RECORDER_ISLAND, R.string.sw_recorder, R.string.sw_recorder_summary, R.drawable.ic_screen_record_24)
             }
         }

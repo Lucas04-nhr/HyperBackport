@@ -10,7 +10,8 @@ import android.content.SharedPreferences
 internal class FakePreferences(val values: MutableMap<String, Any?> = mutableMapOf()) : SharedPreferences {
     override fun getAll(): MutableMap<String, *> = values
     override fun getString(key: String, default: String?) = values[key] as String? ?: default
-    override fun getStringSet(key: String, default: MutableSet<String>?): MutableSet<String>? = throw UnsupportedOperationException()
+    @Suppress("UNCHECKED_CAST")
+    override fun getStringSet(key: String, default: MutableSet<String>?) = values[key] as MutableSet<String>? ?: default
     override fun getInt(key: String, default: Int) = values[key] as Int? ?: default
     override fun getLong(key: String, default: Long) = values[key] as Long? ?: default
     override fun getFloat(key: String, default: Float) = values[key] as Float? ?: default

@@ -9,6 +9,7 @@ import android.content.SharedPreferences
 internal const val REMOTE_PREFERENCE_GROUP = "hyper_system_ui_hook"
 internal const val KEY_STACKED_MOBILE_SIGNAL_ENABLED = "stacked_mobile_signal_enabled"
 internal const val KEY_HIDE_MOBILE_ACTIVITY = "hide_mobile_activity"
+internal const val KEY_HIDE_VOWIFI = "hide_vowifi"
 internal const val KEY_OS4100_SCREEN_RECORDER_ISLAND = "os4100_screen_recorder_island_v1"
 internal const val KEY_OS4100_MULTI_APP_VOLUME_OPT = "os4100_multi_app_volume_opt_v1"
 internal const val KEY_OS4100_HIDE_VOLUME_ENTRY = "os4100_hide_volume_entry_v1"
@@ -30,6 +31,7 @@ internal data class BackportSettings(
     val glassSource: SidebarGlassSource = SidebarGlassSource.CUSTOM,
     val glass: SoftGlassSettings = SoftGlassSettings().resetParameters(),
     val hideMobileActivity: Boolean = false,
+    val hideVowifi: Boolean = false,
 ) {
     val usesHyperLight get() = glass.enabled && glassSource == SidebarGlassSource.HYPERLIGHT
 
@@ -59,6 +61,10 @@ internal enum class Feature(
     HIDE_MOBILE_ACTIVITY(
         KEY_HIDE_MOBILE_ACTIVITY, setOf(ScopeApplication.SYSTEM_UI),
         { it.hideMobileActivity }, { settings, on -> settings.copy(hideMobileActivity = on) },
+    ),
+    HIDE_VOWIFI(
+        KEY_HIDE_VOWIFI, setOf(ScopeApplication.SYSTEM_UI),
+        { it.hideVowifi }, { settings, on -> settings.copy(hideVowifi = on) },
     ),
     RECORDER_ISLAND(
         KEY_OS4100_SCREEN_RECORDER_ISLAND, setOf(ScopeApplication.SCREEN_RECORDER, ScopeApplication.SYSTEM_UI),
@@ -92,6 +98,7 @@ internal fun readSettings(prefs: SharedPreferences, fallback: SharedPreferences 
             },
         ).normalized(),
         hideMobileActivity = flag(KEY_HIDE_MOBILE_ACTIVITY),
+        hideVowifi = flag(KEY_HIDE_VOWIFI),
     )
 }
 
@@ -109,6 +116,7 @@ internal fun BackportSettings.writeTo(prefs: SharedPreferences): SharedPreferenc
     putBoolean(KEY_OS4100_MULTI_APP_VOLUME_OPT, volume)
     putBoolean(KEY_OS4100_HIDE_VOLUME_ENTRY, hideEntry)
     putBoolean(KEY_HIDE_MOBILE_ACTIVITY, hideMobileActivity)
+    putBoolean(KEY_HIDE_VOWIFI, hideVowifi)
     putBoolean(KEY_STACKED_MOBILE_SIGNAL_ENABLED, stacked)
     putBoolean(KEY_OS4100_SCREEN_RECORDER_ISLAND, recorder)
     putBoolean(KEY_SIDEBAR_TOOLBOX_GLASS, glass.enabled)

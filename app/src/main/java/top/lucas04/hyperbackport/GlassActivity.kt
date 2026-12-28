@@ -23,12 +23,13 @@ import androidx.compose.ui.unit.dp
 import io.github.local.esimh4ui.MiuixCard
 import io.github.local.esimh4ui.ThemedActivity
 import io.github.local.esimh4ui.UiKit
+import io.github.local.esimh4ui.VersionedDropdownPreference
 import top.yukonga.miuix.kmp.basic.SmallTitle
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TextField
+import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop
 import top.yukonga.miuix.kmp.preference.ArrowPreference
 import top.yukonga.miuix.kmp.preference.SliderPreference
-import top.yukonga.miuix.kmp.preference.WindowDropdownPreference
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 /** The glass of the toolbox sidebar: where its parameters come from, and the custom ones. */
@@ -70,7 +71,8 @@ private fun GlassPage(activity: GlassActivity, app: App) {
         app.update(app.settings.copy(glass = value.changed(app.settings.glass, number)))
     }
 
-    ActivityPage(activity, stringResource(R.string.glass_title)) {
+    val backdrop = rememberLayerBackdrop()
+    ActivityPage(activity, stringResource(R.string.glass_title), backdrop) {
         item(key = "source") {
             val hint = when (settings.glassSource) {
                 SidebarGlassSource.CUSTOM -> R.string.glass_source_custom_hint
@@ -78,7 +80,7 @@ private fun GlassPage(activity: GlassActivity, app: App) {
                 SidebarGlassSource.SYSTEM -> R.string.glass_source_system_hint
             }
             MiuixCard(modifier = Modifier.padding(top = 8.dp)) {
-                WindowDropdownPreference(
+                VersionedDropdownPreference(
                     title = stringResource(R.string.glass_source),
                     items = listOf(
                         stringResource(R.string.glass_source_custom),
@@ -86,6 +88,7 @@ private fun GlassPage(activity: GlassActivity, app: App) {
                         stringResource(R.string.glass_source_system),
                     ),
                     selectedIndex = settings.glassSource.ordinal,
+                    backdrop = backdrop,
                     onSelectedIndexChange = { app.update(app.settings.copy(glassSource = SidebarGlassSource.entries[it])) },
                 )
             }

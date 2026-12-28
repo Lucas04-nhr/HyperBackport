@@ -7,13 +7,13 @@ import io.github.libxposed.service.HookedTarget
 import io.github.libxposed.service.XposedService
 
 /** What the home page shows about the module, read off the main thread. */
-internal class ModuleStatus private constructor(app: App, service: XposedService?) {
+internal class ModuleStatus private constructor(private val app: App, service: XposedService?) {
     enum class State {
         /** The framework is not connected: the module is not enabled. */
         INACTIVE,
         /** An enabled feature needs an app that is not in the module scope. */
         NOT_IN_SCOPE,
-        /** An app still runs without the hooks of this version. */
+        /** An app still runs without the hooks of this version, or with different ones. */
         RESTART,
         ACTIVE,
     }
@@ -49,11 +49,18 @@ internal class ModuleStatus private constructor(app: App, service: XposedService
         else -> State.ACTIVE
     }
 
-    private fun isOutdated(app: ScopeApplication, targets: List<HookedTarget>): Boolean {
-        val processes = targets.filter { it.processName.substringBefore(':') == app.packageName }
+    private fun isOutdated(target: ScopeApplication, targets: List<HookedTarget>): Boolean {
+        val processes = targets.filter { it.processName.substringBefore(':') == target.packageName }
         // The system UI always runs, so it was not hooked when it started. Other apps may just be closed.
-        if (processes.isEmpty()) return app == ScopeApplication.SYSTEM_UI
-        return processes.any { it.state == HookedTarget.State.STALE || it.state == HookedTarget.State.FAILED }
+        if (processes.isEmpty()) return target == ScopeApplication.SYSTEM_UI
+        return processes.any {
+            when (it.state) {
+                // The framework calls every process stale that loaded another version of the module
+                HookedTarget.State.STALE -> !app.hasSameHooks(it.loadedVersionCode)
+                HookedTarget.State.FAILED -> true
+                else -> false
+            }
+        }
     }
 
     companion object {

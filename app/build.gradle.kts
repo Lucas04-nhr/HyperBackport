@@ -2,6 +2,7 @@
 // Copyright 2026 btm_m
 // Copyright (C) 2026 Lucas04-nhr
 
+import java.security.MessageDigest
 import java.util.Properties
 import javax.inject.Inject
 
@@ -25,6 +26,31 @@ fun signingValue(key: String, env: String): String? =
         ?: localProps.getProperty("signing.$key")?.takeIf { it.isNotBlank() }
 val signingStoreFile = signingValue("storeFile", "SIGNING_STORE_FILE")
     ?.replaceFirst(Regex("^~(?=/|$)"), System.getProperty("user.home"))
+
+// Sources that no hook uses. All others count as hook code, so a file missing here only causes a needless
+// restart message. Do not add a file that a hook uses: users would keep running the old hooks.
+val sourcesWithoutHooks = Regex(
+    "(\\w+(Activity|Screen)|Onboarding|Update\\w+|AboutInfo|AgreementCode|App|BgEffect|Changelog|DiagnosticReport|" +
+        "GlassPresetLibrary|HiddenEntryGesture|HookLog|HookVersions|LaunchAnimation|LicenseData|LogExport|" +
+        "ModuleLogExporter|ModuleStatus|PageSupport|PresetFileProvider|QrPresetCodec|RootShell|SignalReport|" +
+        "SoftGlassPresets|Troubleshooting|Versions)\\.(kt|java)",
+)
+
+/** Identifies the hook code without its comments. The app compares it to tell whether an update needs a restart. */
+fun hookFingerprint(): String {
+    val main = layout.projectDirectory.dir("src/main").asFile
+    val entries = listOf("java_init.list", "module.prop").map { main.resolve("resources/META-INF/xposed/$it") }
+    val sources = main.resolve("java").walkTopDown()
+        .filter { it.isFile && !sourcesWithoutHooks.matches(it.name) }.sortedBy { it.invariantSeparatorsPath }
+    val digest = MessageDigest.getInstance("SHA-256")
+    for (file in entries + sources) {
+        val code = file.readText()
+            .replace(Regex("""(?ms)^[ \t]*/\*.*?\*/[ \t]*$"""), "")
+            .lines().map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("//") }
+        digest.update((listOf(file.name) + code).joinToString("\n", postfix = "\n").toByteArray())
+    }
+    return digest.digest().joinToString("") { "%02x".format(it) }.take(16)
+}
 
 /** Copies the license texts from the repository root into the assets, for the licenses page. */
 abstract class CopyLicenseTexts : DefaultTask() {
@@ -75,6 +101,7 @@ android {
         versionName = "1.0.0"
         val ci = providers.environmentVariable("GITHUB_ACTIONS").orNull == "true"
         val stable = providers.environmentVariable("RELEASE_BUILD").orNull == "true"
+        buildConfigField("String", "HOOK_FINGERPRINT", "\"${hookFingerprint()}\"")
         versionNameSuffix = if (!ci) "-debug" else if (stable) "-stable" else "-nightly"
     }
     signingConfigs {
@@ -102,7 +129,7 @@ android {
     }
     buildFeatures {
         compose = true
-        // The HyperLight client reports the package name and version of the module
+        // The HyperLight client reports the package name and version of the module, and HookVersions uses HOOK_FINGERPRINT
         buildConfig = true
     }
     compileOptions {

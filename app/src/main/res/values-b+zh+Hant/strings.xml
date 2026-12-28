@@ -61,6 +61,8 @@
     <string name="sw_stacked_signal_summary">使用系統原生樣式，可在系統設定的「圖示顯示自訂」中選擇雙卡訊號的排列方式</string>
     <string name="sw_hide_activity">隱藏行動數據箭頭</string>
     <string name="sw_hide_activity_summary">不顯示訊號圖示旁的上下行箭頭</string>
+    <string name="sw_hide_vowifi">隱藏 VoWiFi 圖示</string>
+    <string name="sw_hide_vowifi_summary">不顯示訊號圖示旁的 VoWiFi 標示，不影響 Wi-Fi 通話</string>
     <string name="sw_recorder">螢幕錄製上島</string>
     <string name="sw_recorder_summary">在超級島中顯示錄影狀態，並可在錄製畫面中隱藏超級島</string>
     <string name="sw_sidebar_glass">工具箱側邊欄柔光玻璃</string>
