@@ -18,6 +18,10 @@ internal enum class ScopeApplication(@StringRes val title: Int, val packageName:
 
     fun isInstalled(context: Context) = isInstalled(context, packageName)
 
+    /** Whether [process] has to run the current hooks. Those of the system UI only matter in its main process. */
+    fun usesHooksIn(process: String) =
+        process == packageName || this != SYSTEM_UI && process.startsWith("$packageName:")
+
     companion object {
         @JvmStatic
         fun isInstalled(context: Context, packageName: String): Boolean = try {
@@ -46,9 +50,13 @@ internal object AppRestarter {
         if (!app.isInstalled(context)) return context.getString(R.string.not_installed)
         val name = app.packageName
         val result = RootShell.run(
-            // The sidebar runs in its own process, which a force stop also ends
-            if (app == ScopeApplication.SECURITY_CENTER) "am force-stop --user current $name"
-            else "pid=\$(pidof $name); [ -z \"\$pid\" ] || kill -15 \$pid",
+            when (app) {
+                // The sidebar runs in its own process, which a force stop also ends
+                ScopeApplication.SECURITY_CENTER -> "am force-stop --user current $name"
+                // Leave its other processes alone, see usesHooksIn
+                ScopeApplication.SYSTEM_UI -> "pid=\$(pidof $name); [ -z \"\$pid\" ] || kill -15 \$pid"
+                else -> endProcesses(name)
+            },
         )
         return when (result.status) {
             RootShell.Status.OK -> null
@@ -56,4 +64,20 @@ internal object AppRestarter {
             else -> result.output.trim().take(200).ifEmpty { context.getString(R.string.restart_unknown_error) }
         }
     }
+
+    /**
+     * Ends the main process and those named "package:name". The module status looks at all of them, so one
+     * that stays alive would keep asking for a restart. A process that is already gone is not a failure.
+     */
+    private fun endProcesses(name: String) = """
+        ps -A -o PID=,NAME= | {
+            failed=0
+            while read -r pid process; do
+                case "${'$'}process" in
+                    $name|$name:*) kill -15 "${'$'}pid" || [ ! -d "/proc/${'$'}pid" ] || failed=1 ;;
+                esac
+            done
+            exit "${'$'}failed"
+        }
+    """.trimIndent()
 }

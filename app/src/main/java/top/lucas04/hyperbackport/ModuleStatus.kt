@@ -50,7 +50,7 @@ internal class ModuleStatus private constructor(private val app: App, service: X
     }
 
     private fun isOutdated(target: ScopeApplication, targets: List<HookedTarget>): Boolean {
-        val processes = targets.filter { it.processName.substringBefore(':') == target.packageName }
+        val processes = targets.filter { target.usesHooksIn(it.processName) }
         // The system UI always runs, so it was not hooked when it started. Other apps may just be closed.
         if (processes.isEmpty()) return target == ScopeApplication.SYSTEM_UI
         return processes.any {
