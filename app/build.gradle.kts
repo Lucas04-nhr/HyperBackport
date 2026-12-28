@@ -98,7 +98,7 @@ android {
         // The next stable version, without a suffix. Raise it right after a release: every CI build that is
         // not stable is a nightly of this version (1.0.0-stable < 1.0.1-nightly < 1.0.1-stable).
         // Always three numbers. CI sets RELEASE_BUILD for version tags. Local builds end in "-debug".
-        versionName = "1.0.0"
+        versionName = "1.0.1"
         val ci = providers.environmentVariable("GITHUB_ACTIONS").orNull == "true"
         val stable = providers.environmentVariable("RELEASE_BUILD").orNull == "true"
         buildConfigField("String", "HOOK_FINGERPRINT", "\"${hookFingerprint()}\"")
