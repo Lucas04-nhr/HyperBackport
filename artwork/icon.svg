@@ -1,14 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="256" height="256">
-  <defs>
-    <linearGradient id="back" gradientUnits="userSpaceOnUse" x1="24" y1="12" x2="78" y2="96">
-      <stop stop-color="#2DCEFA"/>
-      <stop offset=".5" stop-color="#3166FA"/>
-      <stop offset="1" stop-color="#5023CE"/>
-    </linearGradient>
-  </defs>
-  <rect width="108" height="108" rx="28" fill="url(#back)"/>
-  <g transform="translate(54 54) scale(1.26)">
-    <path fill="#AAE9FF" d="M-19,-22 Q-19,-26 -15,-26 H-11 Q-7,-26 -7,-22 V22 Q-7,26 -11,26 H-15 Q-19,26 -19,22 Z"/>
-    <path fill="white" d="M-23,2 Q-25,0 -23,-2 L-7,-17 C-4,-20 0,-18 0,-14 V-6 H10 V-22 Q10,-26 14,-26 H18 Q22,-26 22,-22 V22 Q22,26 18,26 H14 Q10,26 10,22 V6 H0 V14 C0,18 -4,20 -7,17 Z"/>
+  <rect width="108" height="108" rx="28" fill="#D3E3FD"/>
+  <g transform="translate(-0.75 0.75) translate(54.75 53.25) scale(1.1) translate(-54.75 -53.25)">
+    <path fill="#0B57D0" fill-rule="evenodd" d="M38,38 H60 A10,10 0 0,1 70,48 V70 A10,10 0 0,1 60,80 H38 A10,10 0 0,1 28,70 V48 A10,10 0 0,1 38,38 Z M36,56.1 L42.6,62.1 C43.6,63 45,62.3 45,61 V57.5 H53 A5,5 0 0,1 53,67.5 H46 A2.5,2.5 0 0,0 46,72.5 H53 A10,10 0 0,0 53,52.5 H45 V49 C45,47.7 43.6,47 42.6,47.9 L36,53.9 C35.3,54.5 35.3,55.5 36,56.1 Z"/>
+    <path fill="none" stroke="#0B57D0" stroke-width="5" stroke-linecap="round" d="M43,29 H68 A11,11 0 0,1 79,40 V65"/>
   </g>
 </svg>

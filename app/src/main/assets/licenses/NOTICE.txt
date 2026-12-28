@@ -1,8 +1,0 @@
-HyperBackport 4.0.100.1
-Copyright 2026 btm_m
-
-HyperBackport is derived from HyperChanger.
-https://github.com/ColdP/HyperChanger
-
-The modified source retains the original AGPL-3.0-or-later notices.
-See LICENSE and app/src/main/assets/licenses/ for license texts.

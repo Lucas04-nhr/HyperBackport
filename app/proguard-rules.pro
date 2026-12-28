@@ -1,8 +1,17 @@
--keep class btm.m.hyperbackport.HyperSystemUiModule { *; }
--keep class btm.m.hyperbackport.ScreenRecorderModule { *; }
--keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright 2026 btm_m
+# Copyright (C) 2026 Lucas04-nhr
 
-# AppMochiTheme always supplies MIUIX colors. Only Mochi's unused default
-# generator references the old MaterialKolor 4.x package (MIUIX uses 6.x).
--dontwarn com.materialkolor.scheme.DynamicScheme
--dontwarn com.materialkolor.scheme.DynamicScheme$Platform
+# Keep file and line numbers so stack traces can be decoded with the uploaded mapping.txt.
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
+
+# Xposed entry points, loaded by name from META-INF/xposed/java_init.list. Their callbacks override
+# io.github.libxposed.api.XposedModule, which is only on the compile classpath (compileOnly).
+-keep class top.lucas.hyperbackport.HyperSystemUiModule { *; }
+-keep class top.lucas.hyperbackport.ScreenRecorderModule { *; }
+# Hook callbacks (lambdas passed to intercept) implement libxposed interfaces; their method names
+# must match the API that the framework provides at runtime.
+-keepclassmembers class * implements io.github.libxposed.api.** { <methods>; }
+-dontwarn io.github.libxposed.api.**
+-dontwarn io.github.libxposed.annotation.**

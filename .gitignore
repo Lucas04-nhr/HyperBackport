@@ -1,9 +1,13 @@
-.gradle/
-.idea/
-.kotlin/
-local.properties
-**/build/
-*.iml
-*.jks
+out/
 *.keystore
-/docs/
+*.jks
+__pycache__/
+.gradle/
+.kotlin/
+build/
+local.properties
+.DS_Store
+# About page data, written by .github/scripts/about_info.sh in the nightly workflow
+app/src/main/assets/about/
+.idea/
+*.iml

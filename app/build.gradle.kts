@@ -1,102 +1,126 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright 2026 btm_m
+// Copyright (C) 2026 Lucas04-nhr
 
-import java.time.LocalDate
+import java.util.Properties
+import javax.inject.Inject
 
 plugins {
-    id("com.android.application")
-    id("org.jetbrains.kotlin.plugin.compose")
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.compose.compiler)
+    // Open source licenses page: writes res/raw/aboutlibraries.json during the build
+    alias(libs.plugins.aboutlibraries.android)
 }
 
-val releaseStoreFile = providers.gradleProperty("releaseStoreFile").orNull
-val releaseStorePassword = providers.gradleProperty("releaseStorePassword").orNull
-val releaseKeyAlias = providers.gradleProperty("releaseKeyAlias").orNull
-val releaseKeyPassword = providers.gradleProperty("releaseKeyPassword").orNull
-val buildDate = LocalDate.now().toString().replace('-', '.')
+// The published package name. Installed copies could no longer be updated if it changed.
+val appId = "top.lucas.hyperbackport"
 
-android {
-    namespace = "btm.m.hyperbackport"
-    compileSdk = 37
-    defaultConfig {
-        applicationId = "btm.m.hyperbackport"
-        minSdk = 35
-        targetSdk = 37
-        versionCode = 401001
-        versionName = "4.0.100.1"
-        buildConfigField("String", "BUILD_DATE", "\"$buildDate\"")
-    }
+// Signing comes from the SIGNING_* environment variables (CI) or from signing.* in local.properties.
+// Without either, the build falls back to the debug key.
+val localProps = Properties().apply {
+    rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
+}
+fun signingValue(key: String, env: String): String? =
+    System.getenv(env)?.takeIf { it.isNotBlank() }
+        ?: localProps.getProperty("signing.$key")?.takeIf { it.isNotBlank() }
+val signingStoreFile = signingValue("storeFile", "SIGNING_STORE_FILE")
+    ?.replaceFirst(Regex("^~(?=/|$)"), System.getProperty("user.home"))
 
-    signingConfigs {
-        create("release") {
-            if (releaseStoreFile != null) storeFile = file(releaseStoreFile)
-            storePassword = releaseStorePassword
-            keyAlias = releaseKeyAlias
-            keyPassword = releaseKeyPassword
-        }
-    }
+/** Copies the license texts from the repository root into the assets, for the licenses page. */
+abstract class CopyLicenseTexts : DefaultTask() {
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.NAME_ONLY)
+    abstract val texts: ConfigurableFileCollection
 
-    buildTypes {
-        release {
-            isMinifyEnabled = true
-            isShrinkResources = false
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            if (releaseStoreFile != null) signingConfig = signingConfigs.getByName("release")
-        }
-    }
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
 
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
+    @get:Inject
+    abstract val fileSystem: FileSystemOperations
 
-    buildFeatures {
-        compose = true
-        buildConfig = true
-    }
-
-    packaging {
-        resources {
-            merges += "META-INF/xposed/*"
-            excludes += "**"
+    @TaskAction
+    fun copyTexts() {
+        fileSystem.sync {
+            from(texts)
+            into(outputDir.dir("licenses"))
         }
     }
 }
 
 androidComponents {
-    onVariants(selector().withBuildType("release")) { variant ->
-        // Compress DEX in the distributed APK; keep native libraries directly loadable.
-        variant.packaging.dex.useLegacyPackaging.set(true)
+    onVariants { variant ->
+        val copyTexts = tasks.register<CopyLicenseTexts>("copy${variant.name.replaceFirstChar { it.uppercase() }}LicenseTexts") {
+            val repository = rootProject.layout.projectDirectory
+            texts.from(listOf("LICENSE", "LICENSE-GPL", "LICENSE-APACHE", "NOTICE").map { repository.file(it) })
+        }
+        variant.sources.assets?.addGeneratedSourceDirectory(copyTexts, CopyLicenseTexts::outputDir)
     }
 }
 
-// MIUIX 0.9.5-rc03 / Compose 1.13.0-rc01 AAR metadata requests compileSdk 37.2/37.1,
-// while this project currently builds with AGP 9.2.1 against local android-37.0.
-tasks.matching { it.name.startsWith("check") && it.name.endsWith("AarMetadata") }.configureEach {
-    enabled = false
+android {
+    namespace = appId
+    compileSdk {
+        version = release(libs.versions.compileSdk.get().toInt()) {
+            minorApiLevel = libs.versions.compileSdkMinor.get().toInt()
+        }
+    }
+    defaultConfig {
+        applicationId = appId
+        minSdk = 35
+        targetSdk = 37
+        versionCode = providers.environmentVariable("BUILD_VERSION_CODE").orNull?.toInt() ?: 1000
+        // The next stable version, without a suffix. Raise it right after a release: every build that is
+        // not stable is a nightly of this version (1.0.0-stable < 1.0.1-nightly < 1.0.1-stable).
+        // Always three numbers. CI sets RELEASE_BUILD for version tags.
+        versionName = "1.0.0"
+        val stable = providers.environmentVariable("RELEASE_BUILD").orNull == "true"
+        versionNameSuffix = if (stable) "-stable" else "-nightly"
+    }
+    signingConfigs {
+        if (signingStoreFile != null) {
+            create("local") {
+                storeFile = file(signingStoreFile)
+                storePassword = signingValue("storePassword", "SIGNING_STORE_PASSWORD")
+                keyAlias = signingValue("keyAlias", "SIGNING_KEY_ALIAS")
+                keyPassword = signingValue("keyPassword", "SIGNING_KEY_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        getByName("release") {
+            // R8: the mapping file is build/outputs/mapping/release/mapping.txt
+            isMinifyEnabled = true
+            isShrinkResources = true
+            vcsInfo.include = false
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+        }
+        if (signingStoreFile != null) {
+            getByName("debug") { signingConfig = signingConfigs.getByName("local") }
+            getByName("release") { signingConfig = signingConfigs.getByName("local") }
+        }
+    }
+    buildFeatures {
+        compose = true
+        // The HyperLight client reports the package name and version of the module
+        buildConfig = true
+    }
+    compileOptions {
+        // Keep Java and AGP's Kotlin target aligned with :ui and Miuix.
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
+    lint {
+        abortOnError = false
+        checkReleaseBuilds = false
+        disable += "BlockedPrivateApi"
+    }
 }
-
 dependencies {
-    implementation("com.google.zxing:core:3.5.3")
-    implementation("top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc03")
-    implementation("top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc03")
-    implementation("top.yukonga.miuix.kmp:miuix-icons-symbol-android:0.9.5-rc03")
-    implementation("top.yukonga.miuix.kmp:miuix-blur-android:0.9.5-rc03")
-    implementation("top.yukonga.miuix.kmp:miuix-material-android:0.9.5-rc03")
-    implementation("top.yukonga.miuix.kmp:miuix-glass-android:0.9.5-rc03")
-    implementation("io.github.kyant0:backdrop:2.0.0")
-    implementation("io.github.feice11:mochi-compose:0.3.0") {
-        exclude(group = "io.github.kyant0", module = "backdrop")
-    }
-    implementation("io.github.kyant0:shapes:1.2.0")
-    implementation("org.jetbrains.compose.ui:ui:1.13.0-rc01")
-    implementation("org.jetbrains.compose.foundation:foundation:1.13.0-rc01")
-    implementation("org.jetbrains.compose.animation:animation:1.13.0-rc01")
-    implementation("androidx.activity:activity-compose:1.12.3")
-    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.10.0")
-    implementation("androidx.core:core-ktx:1.17.0")
-    implementation("androidx.graphics:graphics-shapes:1.1.0")
-    implementation("com.materialkolor:material-color-utilities:6.1.0")
-
-    compileOnly("io.github.libxposed:api:102.0.0")
-    implementation("io.github.libxposed:service:102.0.0")
+    implementation(project(":ui"))
+    compileOnly(libs.libxposed.api)
+    implementation(libs.libxposed.service)
+    implementation(libs.aboutlibraries.core)
+    implementation(libs.zxing.core)
+    testImplementation(libs.junit)
+    testImplementation(libs.org.json)
 }

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- A return arrow cut out of the front layer, with the newer layer behind it. Scaled down and
+         centered on (54,54) to stay inside the 66dp safe zone. -->
+    <group
+        android:pivotX="54.75"
+        android:pivotY="53.25"
+        android:scaleX="0.76"
+        android:scaleY="0.76"
+        android:translateX="-0.75"
+        android:translateY="0.75">
+        <path
+            android:fillColor="@color/ic_launcher_foreground"
+            android:fillType="evenOdd"
+            android:pathData="M38,38 H60 A10,10 0 0,1 70,48 V70 A10,10 0 0,1 60,80 H38 A10,10 0 0,1 28,70 V48 A10,10 0 0,1 38,38 Z M36,56.1 L42.6,62.1 C43.6,63 45,62.3 45,61 V57.5 H53 A5,5 0 0,1 53,67.5 H46 A2.5,2.5 0 0,0 46,72.5 H53 A10,10 0 0,0 53,52.5 H45 V49 C45,47.7 43.6,47 42.6,47.9 L36,53.9 C35.3,54.5 35.3,55.5 36,56.1 Z"/>
+        <path
+            android:strokeColor="@color/ic_launcher_foreground"
+            android:strokeLineCap="round"
+            android:strokeWidth="5"
+            android:pathData="M43,29 H68 A11,11 0 0,1 79,40 V65"/>
+    </group>
+</vector>
