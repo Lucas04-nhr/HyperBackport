@@ -51,7 +51,7 @@ androidComponents {
     onVariants { variant ->
         val copyTexts = tasks.register<CopyLicenseTexts>("copy${variant.name.replaceFirstChar { it.uppercase() }}LicenseTexts") {
             val repository = rootProject.layout.projectDirectory
-            texts.from(listOf("LICENSE", "LICENSE-GPL", "LICENSE-APACHE", "NOTICE").map { repository.file(it) })
+            texts.from(listOf("LICENSE", "LICENSE-AGPL", "LICENSE-APACHE", "NOTICE").map { repository.file(it) })
         }
         variant.sources.assets?.addGeneratedSourceDirectory(copyTexts, CopyLicenseTexts::outputDir)
     }

@@ -55,13 +55,13 @@ final class LicenseData {
         }
 
         String notice = readText(ctx, "NOTICE");
-        String agpl = readText(ctx, "LICENSE");
-        String gpl = readText(ctx, "LICENSE-GPL");
+        String gpl = readText(ctx, "LICENSE");
+        String agpl = readText(ctx, "LICENSE-AGPL");
         String apache = readText(ctx, "LICENSE-APACHE");
-        data.project = entry(ctx.getString(R.string.app_name), "AGPL-3.0-or-later",
+        data.project = entry(ctx.getString(R.string.app_name), "GPL-3.0-or-later, AGPL-3.0-or-later",
                 "Copyright (C) 2026 Lucas04-nhr", "https://github.com/" + AboutInfo.PROJECT_REPO);
         if (notice != null && agpl != null && gpl != null && apache != null) {
-            data.project.text = String.join("\n\n", notice, agpl, gpl, apache);
+            data.project.text = String.join("\n\n", notice, gpl, agpl, apache);
         }
         data.originals.add(entry("HyperBackport", "AGPL-3.0-or-later",
                 "Copyright 2026 btm_m", "https://github.com/ColdP/HyperBackport"));

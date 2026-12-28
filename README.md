@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/badge/HyperOS-4-3166FA?style=flat-square" alt="HyperOS 4">
   <img src="https://img.shields.io/badge/Android-17-green?style=flat-square&amp;logo=android" alt="Android 17">
   <img src="https://img.shields.io/badge/Xposed_API-102-5023CE?style=flat-square" alt="Xposed API 102">
-  <img src="https://img.shields.io/badge/License-AGPL--3.0-yellow?style=flat-square" alt="许可证">
+  <img src="https://img.shields.io/badge/License-GPL--3.0-yellow?style=flat-square" alt="许可证">
 </p>
 
 本项目是 [ColdP/HyperBackport](https://github.com/ColdP/HyperBackport) 的 fork，单独维护，基于其 4.0.100.1 版本，版本号从 1.0.0 重新开始。原版源自 [HyperChanger](https://github.com/ColdP/HyperChanger)。
@@ -105,4 +105,4 @@ HyperBackport 是第三方模块，与小米无关。系统或应用更新可能
 
 ## 许可
 
-基于 btm_m 的 HyperBackport 和 HyperChanger，使用 [AGPL-3.0-or-later](LICENSE) 许可。取自其他项目的文件保留各自的许可证，详见 [NOTICE](NOTICE)。
+本项目以 [GPL-3.0-or-later](LICENSE) 为主要许可证。源自 btm_m 的 HyperBackport 和 HyperChanger 的文件（主要是 Hook、设置和玻璃预设）继续使用 [AGPL-3.0-or-later](LICENSE-AGPL)，取自其他项目的文件也保留各自的许可证。每个文件的许可证见其文件头，详见 [NOTICE](NOTICE)。

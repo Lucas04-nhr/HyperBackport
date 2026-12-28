@@ -11,9 +11,19 @@ Modifications and additions
 ---------------------------
 Copyright (C) 2026 Lucas04-nhr
 The app interface, the first-run pages, the diagnostics and the updater were
-replaced and the hooks were restructured in 2026. The changes are licensed under
-the GNU Affero General Public License, version 3 or (at your option) any later
-version. The full text is in LICENSE.
+replaced and the hooks were restructured in 2026.
+
+License
+-------
+The main license of this project is the GNU General Public License, version 3 or
+(at your option) any later version. The full text is in LICENSE.
+
+Files that contain code of the original project stay under the GNU Affero General
+Public License, version 3 or (at your option) any later version, including the
+changes made to them here. The full text is in LICENSE-AGPL. These are mainly the
+hooks, the settings and the glass presets. Section 13 of both licenses allows
+combining the two in one program; the AGPL continues to apply to its part, and its
+section 13 on use over a network applies to the combination.
 
 Some of the added files are taken from other projects and keep their own license.
 Files copied from Hyper eSIM and Hyper Passkey are licensed under GPL-3.0-or-later. Each file
@@ -43,8 +53,8 @@ Third-party source code
   ui/src/main/java/io/github/local/esimh4ui/liquid are adapted from it.
   https://github.com/Kyant0/AndroidLiquidGlass
 
-The full texts of these licenses are in LICENSE (AGPL-3.0), LICENSE-GPL
-(GPL-3.0) and LICENSE-APACHE (Apache-2.0).
+The full texts of these licenses are in LICENSE (GPL-3.0), LICENSE-AGPL
+(AGPL-3.0) and LICENSE-APACHE (Apache-2.0).
 
 Libraries
 ---------
