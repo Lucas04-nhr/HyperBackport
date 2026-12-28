@@ -59,6 +59,17 @@ public class VersionsTest {
     }
 
     @Test
+    public void publishedBuildsReplaceLocalBuildsWithTheSameNumber() {
+        assertTrue(Versions.isNewerBuild(1003, "1.0.0-debug", 1003));
+        assertTrue(Versions.isNewerBuild(1004, "1.0.0-debug", 1003));
+        assertFalse(Versions.isNewerBuild(1002, "1.0.0-debug", 1003));
+        assertFalse(Versions.isNewerBuild(1003, "1.0.0-nightly", 1003));
+        assertFalse(Versions.isNewerBuild(1003, "1.0.0-stable", 1003));
+        assertTrue(Versions.isNewer("1003-v1.0.0", "1.0.0-debug", 1003));
+        assertFalse(Versions.isNewer("1003-v1.0.0", "1.0.0-nightly", 1003));
+    }
+
+    @Test
     public void ignoresOtherArtifacts() {
         assertNull(Versions.parseBuild("HyperBackport-v1.0.0-debug.1003.apk"));
         assertNull(Versions.parseBuild("HyperBackport-v0.6.1-nightly-debug.657.apk"));

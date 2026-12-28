@@ -10,7 +10,7 @@ import java.util.regex.Pattern;
 /**
  * Version rules of the update check. A nightly comes before the stable version of the same name:
  * 1.1.0-nightly < 1.1.0-stable < 1.2.0-nightly < 1.2.0-stable. Nightlies of one version differ in their build number.
- * Local builds end in "-debug" and count as nightlies here.
+ * Local builds end in "-debug" and count as nightlies here, but a published build with the same number replaces them.
  * A version without a suffix, such as a release tag, is a stable one.
  * No Android imports, so the JVM unit tests cover it.
  */
@@ -65,7 +65,9 @@ final class Versions {
     static boolean isNewer(String tag, String installedName, long installedCode) {
         Matcher coded = CODED_TAG.matcher(tag);
         if (coded.matches()) {
-            return new BigInteger(coded.group(1)).compareTo(BigInteger.valueOf(installedCode)) > 0;
+            BigInteger code = new BigInteger(coded.group(1));
+            int comparison = code.compareTo(BigInteger.valueOf(installedCode));
+            return comparison > 0 || comparison == 0 && isLocal(installedName);
         }
         Matcher candidate = VERSION.matcher(tag);
         Matcher current = VERSION.matcher(installedName);
@@ -82,6 +84,19 @@ final class Versions {
         }
         // The same numbers: only a stable version is newer, and only than its nightlies
         return isStable(candidate.group(2)) && !isStable(current.group(2));
+    }
+
+    /**
+     * Whether the published build number {@code code} is newer than the installed build. A local build takes
+     * the number that CI would use next, so the published build with that number is newer than it.
+     */
+    static boolean isNewerBuild(long code, String installedName, long installedCode) {
+        return code > installedCode || code == installedCode && isLocal(installedName);
+    }
+
+    private static boolean isLocal(String versionName) {
+        Matcher version = VERSION.matcher(versionName);
+        return version.matches() && "-debug".equals(version.group(2));
     }
 
     private static boolean isStable(String suffix) {
