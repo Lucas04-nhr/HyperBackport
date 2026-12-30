@@ -2,6 +2,10 @@
 
 The release workflow publishes the section of the tagged version as the release notes.
 
+## 1.0.1
+
+- Fixed the 5G/4G label sometimes overlapping the bars of the stacked signal icon, for example after the network type changed.
+
 ## 1.0.0
 
 The first version of this fork, based on HyperBackport 4.0.100.1 by btm_m. The version number starts again at 1.0.0.

@@ -103,6 +103,7 @@ internal class StatusBarHooks(private val module: XposedModule) {
         module.installHooks("VoWiFi icons") { hookVowifi(loader) }
         module.installHooks("signal subscriptions") { hookSubscriptions(loader) }
         module.installHooks("signal icons") { hookIcons(loader) }
+        module.installHooks("signal type position") { hookTypePosition(loader) }
         module.installHooks("signal images") { hookImages() }
         module.installHooks("signal colors") { hookColors(loader) }
     }
@@ -236,7 +237,7 @@ internal class StatusBarHooks(private val module: XposedModule) {
             .firstOrNull(SubscriptionManager::isValidSubscriptionId)
 
     private fun hookIcons(loader: ClassLoader) {
-        val binder = loader.loadClass("com.android.systemui.statusbar.pipeline.mobile.ui.binder.MiuiMobileIconBinder")
+        val binder = loader.loadClass(MOBILE_BINDER)
         val bind = binder.methods.firstOrNull {
             it.name == "bind" && it.parameterCount > 0 && ViewGroup::class.java.isAssignableFrom(it.parameterTypes[0])
         } ?: throw NoSuchMethodException("${binder.name}.bind")
@@ -262,6 +263,27 @@ internal class StatusBarHooks(private val module: XposedModule) {
         module.intercept(requireMethod(view, "isIconVisible", 0), "signal-icon-visible") { chain ->
             if (isReplaced(chain.thisObject as ViewGroup)) false else chain.proceed()
         }
+    }
+
+    /**
+     * The system UI sets the margins of the network type for its own icon, and does so again whenever the
+     * type, the font or the display size changes. Keep its values for later and move the type back.
+     */
+    private fun hookTypePosition(loader: ClassLoader) {
+        val method = requireMethod(loader.loadClass(MOBILE_BINDER), "updateMobileTypeLayoutParams", 3)
+        module.interceptInlined(method, "signal-type-position") { chain ->
+            val result = chain.proceed()
+            // Without a name, the method leaves the margins as they are
+            if (chain.getArg(1) != null) findIcon { it.type === chain.getArg(2) }?.let(::keepTypePosition)
+            result
+        }
+    }
+
+    private fun keepTypePosition(icon: MobileIcon) {
+        val original = icon.originalTypeAnchor ?: return
+        val params = icon.type?.layoutParams as? ViewGroup.MarginLayoutParams ?: return
+        icon.originalTypeAnchor = TypeAnchor(original.endToStart, original.topToTop, params.marginEnd, params.topMargin)
+        moveType(icon)
     }
 
     private fun addIcon(root: ViewGroup) {
@@ -517,20 +539,25 @@ internal class StatusBarHooks(private val module: XposedModule) {
         (icon.root.parent as? View)?.requestLayout()
     }
 
-    /** Moves the network type closer, because the stacked icon is empty at the top left. */
+    /**
+     * Moves the network type closer, because the stacked icon is empty at the top left. The margins do not
+     * build on those of the system UI, which fit its own icon and may not be set yet.
+     */
     private fun moveType(icon: MobileIcon) {
         val type = icon.type ?: return
         val container = icon.stackedContainer ?: return
         val params = type.layoutParams as? ViewGroup.MarginLayoutParams ?: return
-        val original = icon.originalTypeAnchor ?: TypeAnchor(
-            constraint(params, "endToStart"), constraint(params, "topToTop"), params.marginEnd, params.topMargin,
-        ).also { icon.originalTypeAnchor = it }
+        if (icon.originalTypeAnchor == null) {
+            icon.originalTypeAnchor = TypeAnchor(
+                constraint(params, "endToStart"), constraint(params, "topToTop"), params.marginEnd, params.topMargin,
+            )
+        }
         val gap = dp(type.context, 0.5f)
         val width = container.width.takeIf { it > 0 } ?: signalWidth(icon.signal)
         setConstraint(params, "endToStart", container.id)
         setConstraint(params, "topToTop", container.id)
-        params.marginEnd = original.marginEnd + gap - (width * 0.4f).roundToInt()
-        params.topMargin = original.marginTop - gap
+        params.marginEnd = gap - (width * 0.4f).roundToInt()
+        params.topMargin = -gap
         type.layoutParams = params
     }
 
@@ -585,6 +612,7 @@ internal class StatusBarHooks(private val module: XposedModule) {
             ?: icon.typeText?.currentTextColor ?: Color.WHITE
 
     private companion object {
+        const val MOBILE_BINDER = "com.android.systemui.statusbar.pipeline.mobile.ui.binder.MiuiMobileIconBinder"
         const val MOBILE_VIEW = "com.android.systemui.statusbar.pipeline.mobile.ui.view.ModernStatusBarMobileView"
         const val MATCH_PARENT = ViewGroup.LayoutParams.MATCH_PARENT
         /** Satellite connections have their own icon. */
