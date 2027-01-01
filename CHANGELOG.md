@@ -6,6 +6,7 @@ The release workflow publishes the section of the tagged version as the release 
 
 - Fixed the 5G/4G label sometimes overlapping the bars of the stacked signal icon, for example after the network type changed.
 - The copyright notice on the About page now shows only the current year, based on the device’s date.
+- The About page now shows only the maintainer’s GitHub profile and avatar.
 
 ## 1.0.0
 
