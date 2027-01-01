@@ -5,6 +5,7 @@ The release workflow publishes the section of the tagged version as the release 
 ## 1.0.1
 
 - Fixed the 5G/4G label sometimes overlapping the bars of the stacked signal icon, for example after the network type changed.
+- The copyright notice on the About page now shows only the current year, based on the device’s date.
 
 ## 1.0.0
 
